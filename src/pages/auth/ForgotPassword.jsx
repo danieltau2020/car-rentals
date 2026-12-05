@@ -22,7 +22,7 @@ export default function ForgotPassword() {
   }
 
   return (
-    <AuthShell title="Forgot password" subtitle="We'll email you a 6-digit code to reset your password.">
+    <AuthShell title="Forgot password" subtitle="We'll email you a 8-digit code to reset your password.">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <ErrorNote>{err}</ErrorNote>
         <Field label="Email" error={errors.email?.message}>
