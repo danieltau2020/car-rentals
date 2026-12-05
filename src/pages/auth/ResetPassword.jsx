@@ -46,8 +46,8 @@ export default function ResetPassword() {
             <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </Field>
           <Field label="Reset code" error={codeForm.formState.errors.token?.message}>
-            <Input inputMode="numeric" maxLength={6} placeholder="123456" className="tracking-[0.5em]"
-              {...codeForm.register('token', { required: 'Code is required', minLength: { value: 6, message: '6 digits' } })} />
+            <Input inputMode="numeric" maxLength={8} placeholder="12345678" className="tracking-[0.3em]"
+            {...codeForm.register('token', { required: 'Code is required', minLength: { value: 8, message: '8 digits' } })} />
           </Field>
           <Button type="submit" className="w-full" size="lg" loading={codeForm.formState.isSubmitting}>Verify code</Button>
           <button type="button" className="link w-full text-center text-sm"
