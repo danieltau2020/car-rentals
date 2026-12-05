@@ -13,8 +13,8 @@ export const supabase = createClient(url, key, {
     persistSession: true,
     autoRefreshToken: true,
     detectSessionInUrl: true,
-    storageKey: 'driveeasy-auth',
+    storageKey: 'car-rentals-auth',
   },
 })
 
-export const APP_NAME = import.meta.env.VITE_APP_NAME || 'DriveEasy Car Rentals'
+export const APP_NAME = import.meta.env.VITE_APP_NAME || 'Car Rentals'

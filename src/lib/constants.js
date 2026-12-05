@@ -44,7 +44,7 @@ export const FUEL_TYPES = ['Petrol', 'Diesel', 'Hybrid', 'Electric', 'LPG']
 export const CURRENCIES = ['USD', 'EUR', 'GBP', 'GHS', 'NGN', 'KES', 'ZAR', 'INR', 'AED', 'CAD', 'AUD']
 
 export const DEFAULT_SETTINGS = {
-  company_name: 'DriveEasy Car Rentals',
+  company_name: 'Car Rentals',
   tagline: 'Drive more. Worry less.',
   email: '', phone: '', address: '', website: '', logo_url: '',
   currency: 'USD', tax_rate: 0, default_deposit: 0,

@@ -16,7 +16,7 @@ serve(async (req) => {
   const errors: string[] = []
 
   const { data: settings } = await admin.from('settings').select('*').eq('id', 1).single()
-  const company = settings?.company_name ?? 'DriveEasy Car Rentals'
+  const company = settings?.company_name ?? 'Car Rentals'
   const hours = settings?.reminder_hours ?? 24
   const regDays = settings?.registration_alert_days ?? 30
   const now = new Date()

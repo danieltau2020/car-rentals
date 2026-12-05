@@ -14,7 +14,7 @@ export async function sendEmail(opts: {
   replyTo?: string
 }) {
   const key = Deno.env.get('RESEND_API_KEY')
-  const from = Deno.env.get('EMAIL_FROM') ?? 'DriveEasy <onboarding@resend.dev>'
+  const from = Deno.env.get('EMAIL_FROM') ?? 'Car Rentals <onboarding@resend.dev>'
   if (!key) throw new Error('RESEND_API_KEY is not configured')
 
   const res = await fetch('https://api.resend.com/emails', {
@@ -34,7 +34,7 @@ export async function sendEmail(opts: {
   return data
 }
 
-export function layout(title: string, body: string, company = 'DriveEasy Car Rentals') {
+export function layout(title: string, body: string, company = 'Car Rentals') {
   return `<div style="font-family:Inter,Arial,sans-serif;background:#f4f6fb;padding:24px">
     <div style="max-width:620px;margin:auto;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e6e9f2">
       <div style="background:#1d55f5;color:#fff;padding:20px 24px;font-size:18px;font-weight:700">${company}</div>
