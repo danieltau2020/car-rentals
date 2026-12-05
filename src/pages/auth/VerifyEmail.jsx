@@ -42,7 +42,7 @@ export default function VerifyEmail() {
   }
 
   return (
-    <AuthShell title="Verify your email" subtitle={`Enter the 6-digit code we sent to ${email || 'your email'}.`}>
+    <AuthShell title="Verify your email" subtitle={`Enter the 8-digit code we sent to ${email || 'your email'}.`}>
       <form onSubmit={submit} className="space-y-5">
         <ErrorNote>{err}</ErrorNote>
         <div className="flex justify-between gap-2" onPaste={(e) => { e.preventDefault(); setDigit(0, e.clipboardData.getData('text')) }}>

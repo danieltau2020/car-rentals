@@ -37,7 +37,7 @@ export default function ResetPassword() {
   }
 
   return (
-    <AuthShell title="Reset password" subtitle={verified ? 'Choose a new password for your account.' : 'Enter the 6-digit code from your email.'}>
+    <AuthShell title="Reset password" subtitle={verified ? 'Choose a new password for your account.' : 'Enter the 8-digit code from your email.'}>
       <ErrorNote>{err}</ErrorNote>
       <div className="mt-4" />
       {!verified ? (
