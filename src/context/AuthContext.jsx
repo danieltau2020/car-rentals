@@ -62,12 +62,32 @@ export function AuthProvider({ children }) {
   }
 
   const signInWithGoogle = async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: `${window.location.origin}/auth/callback`, queryParams: { prompt: 'select_account' } },
-    })
-    if (error) throw error
+  // 1) Ask Supabase which OAuth providers are actually enabled BEFORE redirecting
+  const { data, error: checkErr } = await supabase.auth.getAuthorities()
+  if (checkErr) {
+    throw new Error('Could not reach the sign-in service. Please try again in a moment.')
   }
+  const list = Array.isArray(data) ? data : (data?.authorities ?? [])
+  const google = list.find((p) => (p.name || p.provider) === 'google')
+
+  // 2) If Google isn't configured, show a clean message instead of a raw JSON page
+  if (!google || !google.url) {
+    throw new Error(
+      'Google sign-in isn’t set up yet. Please create your account with email & password, ' +
+      'or ask your administrator to enable Google in Supabase.'
+    )
+  }
+
+  // 3) Only now redirect to Google
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: `${window.location.origin}/auth/callback`,
+      queryParams: { prompt: 'select_account' },
+    },
+  })
+  if (error) throw error
+}
 
   const sendResetCode = async (email) => {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
