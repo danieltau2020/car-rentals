@@ -20,13 +20,13 @@ export default function VerifyEmail() {
     if (!val && v !== '') return
     const next = [...digits]
     if (val.length > 1) {
-      val.split('').slice(0, 6).forEach((c, k) => { next[k] = c })
-      setDigits(next); inputs.current[Math.min(val.length, 5)]?.focus()
+      val.split('').slice(0, 8).forEach((c, k) => { next[k] = c })
+      setDigits(next); inputs.current[Math.min(val.length, 7)]?.focus()
       return
     }
     next[i] = val
     setDigits(next)
-    if (val && i < 5) inputs.current[i + 1]?.focus()
+    if (val && i < 7) inputs.current[i + 1]?.focus()
   }
 
   const submit = async (e) => {
