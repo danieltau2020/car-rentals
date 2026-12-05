@@ -45,16 +45,16 @@ export default function VerifyEmail() {
     <AuthShell title="Verify your email" subtitle={`Enter the 8-digit code we sent to ${email || 'your email'}.`}>
       <form onSubmit={submit} className="space-y-5">
         <ErrorNote>{err}</ErrorNote>
-        <div className="flex justify-between gap-2" onPaste={(e) => { e.preventDefault(); setDigit(0, e.clipboardData.getData('text')) }}>
-          {digits.map((d, i) => (
-            <input
-              key={i} ref={(el) => (inputs.current[i] = el)} value={d} inputMode="numeric" maxLength={1}
-              onChange={(e) => setDigit(i, e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Backspace' && !digits[i] && i > 0) inputs.current[i - 1]?.focus() }}
-              className="h-12 w-10 sm:h-14 sm:w-12 rounded-lg border border-slate-300 text-center text-xl font-bold outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
-            />
-          ))}
-        </div>
+          <div className="flex justify-center gap-1.5 sm:gap-2" onPaste={(e) => { e.preventDefault(); setDigit(0, e.clipboardData.getData('text')) }}>
+            {digits.map((d, i) => (
+              <input
+                key={i} ref={(el) => (inputs.current[i] = el)} value={d} inputMode="numeric" maxLength={1}
+                onChange={(e) => setDigit(i, e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Backspace' && !digits[i] && i > 0) inputs.current[i - 1]?.focus() }}
+                className="h-11 w-8 sm:h-12 sm:w-10 rounded-lg border border-slate-300 text-center text-lg sm:text-xl font-bold outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+              />
+            ))}
+          </div>
         <Button type="submit" className="w-full" size="lg" loading={busy}>Verify & continue</Button>
       </form>
       <div className="mt-5 flex items-center justify-between text-sm">
