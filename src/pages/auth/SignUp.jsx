@@ -22,7 +22,7 @@ export default function SignUp() {
   }
 
   return (
-    <AuthShell title="Create your account" subtitle="We'll email you a 6-digit verification code.">
+    <AuthShell title="Create your account" subtitle="We'll email you a 8-digit verification code.">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <ErrorNote>{err}</ErrorNote>
         <Field label="Full name" error={errors.fullName?.message}>
